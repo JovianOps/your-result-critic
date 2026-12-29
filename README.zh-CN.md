@@ -41,6 +41,14 @@
 
 插件会在你的电脑上保存一份日志，记录改动过的文件路径和分数，保留约一周。插件脚本不会向任何地方发送数据。
 
+## 更多（以下均为英文）
+
+[工作原理](docs/how-it-works.md) · [故障排查](docs/troubleshooting.md) · [常见问题](docs/faq.md) · [自定义规则](docs/custom-rules.md)
+
+[参与贡献](CONTRIBUTING.md) · [获取帮助](SUPPORT.md) · [更新日志](CHANGELOG.md) · [路线图](ROADMAP.md)
+
+[无障碍](ACCESSIBILITY.md) · [隐私](PRIVACY.md) · [安全](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md)
+
 ## 许可证
 
 [Apache 2.0](LICENSE)

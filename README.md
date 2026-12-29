@@ -41,6 +41,14 @@ Run the tests with `node --test tests/gate.test.mjs`.
 
 The plugin keeps a log of changed file paths and scores on your computer for about a week. Its script doesn't send anything anywhere.
 
+## More
+
+[How it works](docs/how-it-works.md) · [Troubleshooting](docs/troubleshooting.md) · [FAQ](docs/faq.md) · [Your own rules](docs/custom-rules.md)
+
+[Contributing](CONTRIBUTING.md) · [Getting help](SUPPORT.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+
+[Accessibility](ACCESSIBILITY.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+
 ## License
 
 [Apache 2.0](LICENSE)

@@ -41,6 +41,14 @@
 
 प्लगइन बदली गई फ़ाइलों के पाथ और अंकों का लॉग करीब एक हफ़्ते तक आपके कंप्यूटर पर रखता है। इसकी स्क्रिप्ट कहीं कुछ नहीं भेजती।
 
+## और जानकारी (ये पेज अंग्रेज़ी में हैं)
+
+[यह कैसे काम करता है](docs/how-it-works.md) · [समस्या निवारण](docs/troubleshooting.md) · [आम सवाल](docs/faq.md) · [अपने नियम](docs/custom-rules.md)
+
+[योगदान](CONTRIBUTING.md) · [मदद](SUPPORT.md) · [बदलावों की सूची](CHANGELOG.md) · [रोडमैप](ROADMAP.md)
+
+[सुगम्यता](ACCESSIBILITY.md) · [निजता](PRIVACY.md) · [सुरक्षा](SECURITY.md) · [आचार संहिता](CODE_OF_CONDUCT.md)
+
 ## लाइसेंस
 
 [Apache 2.0](LICENSE)
