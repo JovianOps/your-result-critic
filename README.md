@@ -2,6 +2,10 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [हिन्दी](README.hi.md) | [Русский](README.ru.md)
 
+<img src="docs/images/rounds.png" width="1600" alt="Eight sketches of the same tide times page, marked in red pencil. Seven are rejected with notes such as &quot;three cards. again.&quot;, &quot;who counted?&quot; and &quot;dead button&quot;. The eighth is circled.">
+
+*A drawing, not a real run.*
+
 A Claude Code plugin that won't let Claude call a website, app or game finished until a second agent has tried it and scored it. If the score is too low, Claude fixes the work and gets scored again.
 
 **Still in progress.** The tests pass and the loop has run in a real build, but this version hasn't been through a full project yet. Expect bugs.
@@ -19,6 +23,8 @@ Needs [Node.js](https://nodejs.org). In Claude Code:
 Start a new session afterwards.
 
 ## What happens
+
+<img src="docs/images/how-it-works.png" width="1600" alt="The steps: questions, directions, build, critic, done. A red arrow goes from the critic back to build: not good enough? Fix it, try again.">
 
 For a real project, Claude asks you questions, shows three directions, and builds the one you pick. Then the critic goes at it. You approve the plan, the direction and the result.
 
