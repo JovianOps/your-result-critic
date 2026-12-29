@@ -1,5 +1,8 @@
 # your-result-critic
 
+> ## 🚧 STILL IN PROGRESS
+> This plugin is unfinished and may have bugs or change without notice. Its tests pass and the critic loop has run in a real build, but the newest version, including its round limit, has **not** been proven in a full real project yet. Start with a low round limit and watch it the first few times.
+
 An always-on Claude Code plugin that works like an operating system for better AI results. It is made for people who are tired of websites, apps and games that work but look like everyone else's.
 
 > ## ⚠️ WARNING: this can drain your limit
@@ -29,18 +32,18 @@ A pass is still an AI's opinion, so the last word is yours.
 
 ## Install
 
-You need Claude Code and [Node.js](https://nodejs.org). In Claude Code, use the full path to this folder:
+You need Claude Code and [Node.js](https://nodejs.org). In Claude Code, type:
 
 ```
-/plugin install your-result-critic --marketplace <path to this folder>
+/plugin install your-result-critic --marketplace JovianOps/your-result-critic
 ```
 
 Then start a new session. You should see "your-result-critic is on".
 
-To try it for one session without installing:
+To try it for one session without installing, download this repository and run:
 
 ```
-claude --plugin-dir <path to this folder>
+claude --plugin-dir <path to the downloaded folder>
 ```
 
 ## Controls
@@ -49,7 +52,7 @@ claude --plugin-dir <path to this folder>
 | --- | --- |
 | Turn off for this session | Type `critic off` |
 | Turn back on | Type `critic on` |
-| Allow fewer rounds | Change **Maximum critic rounds** in the plugin's settings (1 to 1000). 5 to 10 is much safer for your limit. |
+| Allow fewer rounds | Change **Maximum critic rounds** in the plugin's settings (1 to 1000). The default is 1000. 5 to 10 is much safer for your limit. |
 | Be more or less strict | Change **Score needed to pass** (50 to 95) |
 
 ## Good to know

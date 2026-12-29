@@ -1,6 +1,8 @@
 {
   "name": "your-result-critic",
-  "owner": { "name": "your-result-critic" },
+  "owner": {
+    "name": "JovianOps"
+  },
   "description": "Home of the your-result-critic plugin.",
   "plugins": [
     {

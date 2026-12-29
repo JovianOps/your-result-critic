@@ -2,7 +2,13 @@
   "name": "your-result-critic",
   "version": "0.2.0",
   "description": "An operating system for better AI results. Asks questions first, shows you options, then a tough critic sends weak work back until it is good. WARNING: can use a lot of your plan limit. Use it with strong models only.",
-  "keywords": ["quality", "critic", "agents", "websites", "games"],
+  "keywords": [
+    "quality",
+    "critic",
+    "agents",
+    "websites",
+    "games"
+  ],
   "userConfig": {
     "max_rounds": {
       "type": "number",
@@ -20,5 +26,9 @@
       "min": 50,
       "max": 95
     }
-  }
+  },
+  "author": {
+    "name": "JovianOps"
+  },
+  "repository": "https://github.com/JovianOps/your-result-critic"
 }
