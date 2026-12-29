@@ -359,3 +359,53 @@ test('fixing a blocker is never called going backwards, and rounds are counted r
   s.critic(report(18));
   assert.match(s.stop().systemMessage, /on round 3/);
 });
+
+test('right after a failed round, Claude is told what to do differently', () => {
+  const s = session();
+  const afterCritic = (type = CRITIC) => {
+    const out = s.send('PostToolUse', { tool_name: 'Agent', tool_input: { subagent_type: type } });
+    return out.hookSpecificOutput?.additionalContext || '';
+  };
+  s.prompt();
+  s.write();
+  s.critic(report(15));
+  assert.equal(afterCritic(), '', 'nothing to compare with after one round');
+  s.edit('a', 'b');
+  s.critic(report(12));
+  assert.match(afterCritic(), /worse than round 1 \(75\/100\)/);
+  assert.equal(afterCritic('Explore'), '', 'other agents get no critic advice');
+  s.edit('b', 'c');
+  s.critic(report(12));
+  assert.match(afterCritic(), /not improved for 2 rounds/);
+  s.edit('c', 'd');
+  const id = s.startCritic();
+  assert.equal(afterCritic(), '', 'no advice while a critic is still looking');
+  s.endCritic(id, report(18));
+  assert.equal(afterCritic(), '', 'no advice after a pass');
+});
+
+test('files a command writes in subfolders are noticed, installed packages are not', () => {
+  const make = (...dir) => {
+    const s = session();
+    s.prompt();
+    fs.mkdirSync(path.join(s.cwd, ...dir), { recursive: true });
+    fs.writeFileSync(path.join(s.cwd, ...dir, 'page.html'), BIG);
+    s.send('PostToolUse', { tool_name: 'Bash', tool_input: { command: 'make' } });
+    return s.stop();
+  };
+  assert.match(make('site', 'pages').reason || '', /critic has not seen it/);
+  assert.deepEqual(make('node_modules', 'thing'), {});
+});
+
+test('if the plugin itself breaks, it steps aside instead of blocking Claude', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'yrc-data-')), 'not-a-folder');
+  fs.writeFileSync(file, '');
+  const stop = JSON.stringify({ session_id: 's1', hook_event_name: 'Stop' });
+  for (const [input, data] of [['not json', path.dirname(file)], [stop, file]]) {
+    const r = spawnSync(process.execPath, [GATE], { input, env: { ...process.env, CLAUDE_PLUGIN_DATA: data }, encoding: 'utf8' });
+    // Exit code 2 would block Claude. 1 only shows a note.
+    assert.equal(r.status, 1);
+    assert.equal(r.stdout, '');
+    assert.match(r.stderr, /^your-result-critic: /);
+  }
+});
