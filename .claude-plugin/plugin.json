@@ -30,5 +30,6 @@
   "author": {
     "name": "JovianOps"
   },
-  "repository": "https://github.com/JovianOps/your-result-critic"
+  "repository": "https://github.com/JovianOps/your-result-critic",
+  "license": "Apache-2.0"
 }

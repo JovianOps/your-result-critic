@@ -72,3 +72,7 @@ claude --plugin-dir <path to the downloaded folder>
 - `hooks/rules.md`: the always-on rules
 
 To run the tests: `node --test tests/gate.test.mjs`
+
+## License
+
+Copyright 2026 JovianOps. Licensed under the [Apache License 2.0](LICENSE). You can use, change and share it, including in commercial work, as long as you keep the license and notices and say what you changed. It comes with no warranty.
