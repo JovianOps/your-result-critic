@@ -1,5 +1,7 @@
 # your-result-critic
 
+[English](README.md) | [简体中文](README.zh-CN.md) | [हिन्दी](README.hi.md) | [Русский](README.ru.md)
+
 A Claude Code plugin that won't let Claude call a website, app or game finished until a second agent has tried it and scored it. If the score is too low, Claude fixes the work and gets scored again.
 
 **Still in progress.** The tests pass and the loop has run in a real build, but this version hasn't been through a full project yet. Expect bugs.
