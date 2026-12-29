@@ -1,0 +1,24 @@
+{
+  "name": "your-result-critic",
+  "version": "0.2.0",
+  "description": "An operating system for better AI results. Asks questions first, shows you options, then a tough critic sends weak work back until it is good. WARNING: can use a lot of your plan limit. Use it with strong models only.",
+  "keywords": ["quality", "critic", "agents", "websites", "games"],
+  "userConfig": {
+    "max_rounds": {
+      "type": "number",
+      "title": "Maximum critic rounds",
+      "description": "How many times the critic may reject one piece of work before Claude has to stop and show you. Lower it to save your limit.",
+      "default": 1000,
+      "min": 1,
+      "max": 1000
+    },
+    "pass_score": {
+      "type": "number",
+      "title": "Score needed to pass",
+      "description": "Out of 100. Higher is stricter and uses more of your limit.",
+      "default": 85,
+      "min": 50,
+      "max": 95
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "your-result-critic",
+  "owner": { "name": "your-result-critic" },
+  "description": "Home of the your-result-critic plugin.",
+  "plugins": [
+    {
+      "name": "your-result-critic",
+      "source": "./",
+      "description": "Asks questions first, shows options, then a tough critic sends weak work back until it is good. Can use a lot of your plan limit."
+    }
+  ]
+}
