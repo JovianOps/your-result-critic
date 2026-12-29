@@ -1,7 +1,7 @@
 {
   "name": "your-result-critic",
   "version": "0.2.0",
-  "description": "An operating system for better AI results. Asks questions first, shows you options, then a tough critic sends weak work back until it is good. WARNING: can use a lot of your plan limit. Use it with strong models only.",
+  "description": "Claude Code plugin that makes a second agent score your website, app or game, and sends it back until it is good enough. In progress. Can drain your usage limit.",
   "keywords": [
     "quality",
     "critic",

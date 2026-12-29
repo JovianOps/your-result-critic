@@ -8,7 +8,7 @@
     {
       "name": "your-result-critic",
       "source": "./",
-      "description": "Asks questions first, shows options, then a tough critic sends weak work back until it is good. Can use a lot of your plan limit."
+      "description": "Claude Code plugin that makes a second agent score your website, app or game, and sends it back until it is good enough. In progress. Can drain your usage limit."
     }
   ]
 }
