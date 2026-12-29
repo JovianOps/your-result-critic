@@ -30,7 +30,7 @@ Live tests use your own limit. Set the maximum to 1 or 2 rounds first.
 
 ## Fix a translation
 
-The Chinese, Hindi and Russian READMEs haven't been checked by native speakers. Small wording fixes are very welcome. `README.md` is the original, so if the meaning differs, the English one is right.
+The Chinese, Hindi and Russian READMEs haven't been checked by native speakers. Small wording fixes are very welcome. `README.md` is the original, so if the meaning differs, the English one is right. I used claude for all languages except english, thats why we dont know if its right.
 
 ## License
 
