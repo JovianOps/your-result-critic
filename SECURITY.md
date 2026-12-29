@@ -6,7 +6,11 @@ Only the newest version gets fixes. The plugin is still in progress.
 
 ## Report a problem
 
-Don't post the details in a public issue. If this repository's Security tab has a "Report a vulnerability" button, use that. If it doesn't, open an issue that only says you found a security problem, and a maintainer will arrange a private way to talk.
+[Report it privately on GitHub](https://github.com/JovianOps/your-result-critic/security/advisories/new). The report isn't public. You need a GitHub account.
+
+Say what is wrong, how to make it happen, and which version you used.
+
+Please don't use public issues, pull requests or discussions for security problems.
 
 ## What the plugin can do on your computer
 
