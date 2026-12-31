@@ -1,6 +1,6 @@
 {
   "name": "your-result-critic",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Claude Code plugin that makes a second agent score your website, app or game, and sends it back until it is good enough. In progress. Can drain your usage limit.",
   "keywords": [
     "quality",

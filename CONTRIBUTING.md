@@ -18,7 +18,7 @@ The most useful suggestion is a cliché the critic missed. Include a screenshot 
 4. Run both checks:
 
    ```
-   node --test tests/gate.test.mjs
+   node --test
    claude plugin validate .
    ```
 

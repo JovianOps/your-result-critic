@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="LGTM, crossed out in red pencil. Next to it: no.">
+<title>LGTM, crossed out in red pencil. Next to it: no.</title>
+<style>
+.d { stroke-dasharray: 1 2; animation: draw .5s cubic-bezier(.5,.1,.3,1) both; }
+@keyframes draw { from { stroke-dashoffset: 1.05; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .d { animation: none; } }
+</style>
+<defs><filter id="pencil" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="340"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="4" result="line"/><feColorMatrix in="grain" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 4.3" result="gaps"/><feComposite in="line" in2="gaps" operator="in"/></filter></defs>
+<path fill="#e6e9e7" d="M0 0H1280V340H0Z"/>
+<g transform="translate(56 64) scale(0.78)" fill="#161819"><path transform="translate(0 0)" d="M0 0H90V198H196V270H0Z"/><path transform="translate(204 0)" d="M278 92C262 30 214-6 146-6C58-6 0 54 0 135C0 216 58 276 146 276C186 276 214 262 230 238L236 270H280V122H148V186H194C188 202 172 210 148 210C112 210 90 182 90 135C90 88 112 60 146 60C170 60 184 72 190 92Z"/><path transform="translate(502 0)" d="M0 0H240V74H165V270H75V74H0Z"/><path transform="translate(760 0)" d="M0 0H112L170 160L228 0H340V270H252V110L196 270H144L88 110V270H0Z"/></g>
+<g fill="none" stroke="#e3200f" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)">
+<path class="d" pathLength="1" style="animation-delay:.45s;animation-duration:.6s" stroke-width="24" d="M29 274C265 227 546 166 918 88C941 82 939 98 914 106C675 162 337 229 92 305"/>
+<path class="d" pathLength="1" style="animation-delay:1.15s;animation-duration:0.4s" stroke-width="8.973913043478262" transform="translate(966 262) scale(2.3)" d="M6-48C8-30 7-14 6 0C9-32 28-56 38-44C44-34 38-12 44 0"/><path class="d" pathLength="1" style="animation-delay:1.6s;animation-duration:0.35s" stroke-width="8.973913043478262" transform="translate(1092.5 262) scale(2.3)" d="M28-48C8-50-1-22 8-6C18 8 42 0 44-24C45-42 32-52 18-44"/><path class="d" pathLength="1" style="animation-delay:2s;animation-duration:0.08s" stroke-width="8.973913043478262" transform="translate(1219 262) scale(2.3)" d="M8-3L10-1"/>
+</g>
+</svg>

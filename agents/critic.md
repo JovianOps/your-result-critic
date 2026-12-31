@@ -37,9 +37,12 @@ If you could not run the work, score **works** from the code alone and don't mar
 
 Start with the problems, worst first. For each: where it is, what you saw, why it matters, and what a fix has to achieve. Be specific: "the three equal cards under the headline say nothing about this bakery" helps, "make it more unique" does not. Skip tiny nitpicks that wouldn't change a score. Then name one or two things that work and should be kept.
 
-End with exactly these four lines, using your own numbers. A program reads them, so keep the format and write nothing after them:
+The CARD line below is a red pencil note on a picture the user may post. Write it in lower case, dry and specific to this work, such as "three cards. again." or "it freezes. every time." Joke about the work, never about the person. Leave out names, file paths and anything private. If the work passes, say what won you over.
+
+End with exactly these five lines, using your own numbers. A program reads them, so keep the format and write nothing after them:
 
 SCORES: works=0 request=0 original=0 craft=0 complete=0
 BLOCKERS: 0
 TESTED: yes, partly or no, then what you ran
+CARD: the most telling true thing you found, in at most 45 characters
 SUMMARY: one sentence with the most important thing to fix, or why it passes

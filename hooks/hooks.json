@@ -31,7 +31,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|Agent|Task",
+        "matcher": "^(Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|Agent|Task|SubagentHandback|mcp__.*)$",
         "hooks": [
           {
             "type": "command",
@@ -119,6 +119,21 @@
     "PreToolUse": [
       {
         "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/gate.mjs"
+            ],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^(Bash|PowerShell|mcp__.*)$",
         "hooks": [
           {
             "type": "command",

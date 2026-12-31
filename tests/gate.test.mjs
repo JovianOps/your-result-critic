@@ -1,42 +1,12 @@
-// Run with: node --test tests/gate.test.mjs
+// When Claude may finish, and how the critic is read. Run everything with: node --test
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { BIG, CRITIC, GATE, report, session } from './helpers.mjs';
 import { decide, readReport, replay } from '../scripts/gate.mjs';
-
-const GATE = fileURLToPath(new URL('../scripts/gate.mjs', import.meta.url));
-const CRITIC = 'your-result-critic:critic';
-const BIG = Array(60).fill('<p>hello</p>').join('\n');
-const report = (n, blockers = 0) =>
-  `Problems...\n\nSCORES: works=${n} request=${n} original=${n} craft=${n} complete=${n}\nBLOCKERS: ${blockers}\nTESTED: yes, opened it\nSUMMARY: ok`;
-
-function session(env = {}) {
-  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'yrc-data-'));
-  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'yrc work-'));
-  let n = 0;
-  const send = (hook_event_name, extra = {}) => {
-    const r = spawnSync(process.execPath, [GATE], {
-      input: JSON.stringify({ session_id: 's1', cwd, hook_event_name, ...extra }),
-      env: { ...process.env, CLAUDE_PLUGIN_DATA: data, ...env }, encoding: 'utf8',
-    });
-    assert.equal(r.status, 0, r.stderr);
-    return r.stdout ? JSON.parse(r.stdout) : {};
-  };
-  return {
-    cwd, send,
-    prompt: (prompt = 'build it', extra = {}) => send('UserPromptSubmit', { prompt, source: 'user', ...extra }),
-    write: (file = 'index.html', content = BIG, extra = {}) => send('PostToolUse', { tool_name: 'Write', tool_input: { file_path: path.join(cwd, file), content }, ...extra }),
-    edit: (a, b, file = 'index.html') => send('PostToolUse', { tool_name: 'Edit', tool_input: { file_path: path.join(cwd, file), old_string: a, new_string: b } }),
-    startCritic: () => { const id = `c${++n}`; send('SubagentStart', { agent_id: id, agent_type: CRITIC }); return id; },
-    endCritic: (id, text) => send('SubagentStop', { agent_id: id, agent_type: CRITIC, last_assistant_message: text }),
-    critic(text) { this.endCritic(this.startCritic(), text); },
-    stop: (extra = {}) => send('Stop', { last_assistant_message: 'Done!', background_tasks: [], ...extra }),
-  };
-}
 
 test('questions and tiny fixes finish with no critic', () => {
   const s = session();
@@ -408,4 +378,29 @@ test('if the plugin itself breaks, it steps aside instead of blocking Claude', (
     assert.equal(r.stdout, '');
     assert.match(r.stderr, /^your-result-critic: /);
   }
+});
+
+// ---------- reading the critic ----------
+test('"BLOCKERS: none" means zero only when it stands alone', () => {
+  const scores = 'SCORES: works=18 request=18 original=18 craft=18 complete=18\n';
+  for (const none of ['none', 'None.', 'zero', '0']) assert.equal(readReport(`${scores}BLOCKERS: ${none}\nTESTED: yes`, 85)?.pass, true, none);
+  assert.equal(readReport(`${scores}BLOCKERS: 2 left`, 85).blockers, 2);
+  for (const unclear of ['several', 'none fixed, 2 still open']) assert.equal(readReport(`${scores}BLOCKERS: ${unclear}`, 85), null, unclear);
+});
+
+test('a pass says so when the critic did not fully test the work', () => {
+  for (const [line, warns] of [['TESTED: yes, played it', false], ['TESTED: partially, no browser', true], ['', true]]) {
+    const s = session();
+    s.prompt();
+    s.write();
+    s.critic(`SCORES: works=18 request=18 original=18 craft=18 complete=18\nBLOCKERS: 0\n${line}`);
+    assert.equal(/Not fully tested/.test(s.stop().systemMessage), warns, line);
+  }
+});
+
+test('new Claude models are not called weak just for having a new name', () => {
+  const s = session();
+  const says = (model) => s.send('SessionStart', { source: 'startup', model }).systemMessage;
+  assert.doesNotMatch(says('claude-somethingnew-6'), /WARNING/);
+  assert.match(says('tiny-local-model'), /WARNING/);
 });

@@ -13,7 +13,7 @@ The user installed this plugin because AI work kept coming out generic. Follow t
 
 **4. Extra agents only for big tasks.** One agent plus the critic is the default. Use more builders only when parts are truly independent.
 
-**5. Talk plainly.** Assume the user has no AI engineering experience. Use everyday words and explain any technical term you can't avoid.
+**5. Talk plainly.** Use everyday words and keep it short. Take the user's level from what they say and do: explain a term only if they seem not to know it, and never assume, or tell another agent, that they lack experience.
 
 If you must stop unfinished work because only the user can unblock you, end your message with a line that starts `WAITING FOR USER:` followed by the question.
 

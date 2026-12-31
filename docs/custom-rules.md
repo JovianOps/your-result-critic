@@ -27,4 +27,4 @@ const TINY_FILES = 2;
 const TINY_CHARS = 2000;
 ```
 
-Run `node --test tests/gate.test.mjs` afterwards. Some tests rely on these numbers.
+Run `node --test` afterwards. Some tests rely on these numbers.
